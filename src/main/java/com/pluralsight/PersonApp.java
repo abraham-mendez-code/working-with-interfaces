@@ -26,6 +26,14 @@ public class PersonApp {
         System.out.println("LastName, FirstName | Age");
         display(result);
 
+// sort the list by last name and first name then display
+        result = myFamily.stream()
+                .filter(person -> person.lastName.equals("Ezra")
+                        && person.firstName.equals("Aiden"))
+                .toList();
+
+        display(result);
+
 
 
     }
