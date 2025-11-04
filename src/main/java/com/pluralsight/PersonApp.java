@@ -1,9 +1,11 @@
 package com.pluralsight;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
-public class PersonApp {
+public class PersonApp{
+
 
     public static void main(String[] args) {
 
@@ -18,30 +20,14 @@ public class PersonApp {
         myFamily.add( new Person("Ezra", "Jayden", 21));
         myFamily.add( new Person("Ezra", "Aiden", 46));
 
-        // sort the list by last name and display the results
-        List<Person> result = myFamily.stream()
-                .filter(person -> person.lastName.equals("Ezra"))
-                .toList();
+        String lastName = "Ezra";
+        String firstName = "Aiden";
+        int age = 46;
 
         System.out.println("LastName, FirstName | Age");
-        display(result);
 
-// sort the list by last name and first name then display
-        result = myFamily.stream()
-                .filter(person -> person.lastName.equals("Ezra")
-                        && person.firstName.equals("Aiden"))
-                .toList();
-
-        display(result);
-
-        // sort the list by last name, first name and, age then display
-        result = myFamily.stream()
-                .filter(person -> person.lastName.equals("Ezra")
-                        && person.firstName.equals("Aiden")
-                        && person.age == 46)
-                .toList();
-
-        display(result);
+        Collections.sort(myFamily);
+        display(myFamily);
 
     }
 
@@ -50,4 +36,5 @@ public class PersonApp {
                         person.firstName, person.age));
         System.out.println();
     }
+
 }
